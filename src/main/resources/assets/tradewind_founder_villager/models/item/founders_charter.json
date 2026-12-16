@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": { "layer0": "tradewind_founder_villager:item/founders_charter" }
+}

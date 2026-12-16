@@ -1,0 +1,53 @@
+{
+  "mod_id": "tradewind_founder_villager",
+  "display_name": "Recruits: Founder Villager",
+  "slug": "founder-villager",
+  "summary": "Send one of your Villager Recruits to found a new camp. Mark a site with the Founder's Charter; they walk there and set up fire, bed and bell. With Growing Villages the camp grows into a village.",
+  "license_id": "MIT",
+  "version_from": "gradle.properties",
+  "jar": "build/libs/foundervillager-1.21.1-neoforge-{version}.jar",
+  "client_side": "required",
+  "server_side": "required",
+  "modrinth_categories": [
+    "game-mechanics",
+    "adventure"
+  ],
+  "curseforge_categories": [
+    "Adventure and RPG"
+  ],
+  "dependencies": [
+    {
+      "name": "Villager Recruits",
+      "modrinth": "villager-recruits",
+      "curseforge": "recruits",
+      "type": "required"
+    },
+    {
+      "name": "Growing Villages",
+      "modrinth": "growing-villages",
+      "curseforge": "growing-villages",
+      "type": "required"
+    }
+  ],
+  "links": {
+    "source": "https://github.com/connerkward/founder-villager",
+    "issues": "https://github.com/connerkward/founder-villager/issues"
+  },
+  "listing": {
+    "modrinth": "publish/MODRINTH.md",
+    "curseforge": "publish/CURSEFORGE.md",
+    "changelog": "publish/CHANGELOG.md",
+    "icon": "publish/icon.png",
+    "banner": "publish/banner.png"
+  },
+  "gallery": [],
+  "export": {
+    "exclude": [
+      "build/**",
+      "run/**",
+      ".gradle/**",
+      "libs/**"
+    ],
+    "jar_exclude": []
+  }
+}

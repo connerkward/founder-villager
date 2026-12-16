@@ -1,0 +1,57 @@
+// founder-villager ("Recruits: Founder Villager"): a Villager Recruits add-on.
+// Villager Recruits is a required dependency: compile-only jar in libs/ (gitignored, never shipped, never copied).
+
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = mod_version
+group = 'io.github.connerkward.foundervillager'
+base { archivesName = 'foundervillager-1.21.1-neoforge' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = '21.1.268'
+    runs {
+        server {
+            server()
+            gameDirectory = project.file('run')
+        }
+    }
+    mods { tradewind_founder_villager { sourceSet sourceSets.main } }
+}
+
+repositories {
+    mavenCentral()
+}
+
+// Villager Recruits 1.15.2 (mod id "recruits", All Rights Reserved): compile-only. Lookup: -PrecruitsJar=<path>, else libs/recruits-*.jar.
+def recruitsJar = project.hasProperty('recruitsJar') ? file(project.property('recruitsJar')) :
+        fileTree(dir: 'libs', include: 'recruits-1.21.1-*.jar').files.sort().reverse().with { it ? it.first() : null }
+if (recruitsJar == null || !recruitsJar.exists()) throw new GradleException("Missing Villager Recruits jar: put recruits-1.21.1-*.jar in libs/ or pass -PrecruitsJar=<path>")
+
+dependencies {
+    compileOnly files(recruitsJar)
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test { useJUnitPlatform() }
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title': 'tradewind_founder_villager',
+            'Specification-Vendor': 'connerkward',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version,
+            'Implementation-Vendor': 'connerkward'
+        ])
+    }
+}
+tasks.named('jar') { from('LICENSE') }
