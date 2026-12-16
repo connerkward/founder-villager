@@ -32,6 +32,17 @@ final class GrowingBridge {
         }
     }
 
+    /** Tells Growing Villages about settled people and the beds built for them (Growing Villages 0.1.1+). */
+    static void addResidents(net.minecraft.server.MinecraftServer server, String townId, int villagers, int guards, int beds) {
+        if (!present() || townId == null || townId.isEmpty()) return;
+        try {
+            Class.forName(API).getMethod("addResidents", net.minecraft.server.MinecraftServer.class, String.class, int.class, int.class, int.class)
+                    .invoke(null, server, townId, villagers, guards, beds);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            FounderVillagerMod.LOG.warn("Growing Villages addResidents failed: {}", e.toString());
+        }
+    }
+
     /** Is a Growing Villages town within {@code radius} blocks? */
     static boolean townNear(ServerLevel level, BlockPos pos, int radius) {
         if (!present()) return false;

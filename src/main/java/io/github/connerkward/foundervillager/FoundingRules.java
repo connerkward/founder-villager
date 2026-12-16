@@ -39,4 +39,22 @@ public final class FoundingRules {
         String t = charterName.trim();
         return t.isEmpty() || t.equalsIgnoreCase("Founder's Charter") ? "Founder's Camp" : t;
     }
+
+    /** What a settler becomes at the new camp: unarmed recruits turn into villagers, armed ones stay recruits and guard. */
+    public enum Role { VILLAGER, GUARD }
+
+    public static Role settlerRole(boolean armed) { return armed ? Role.GUARD : Role.VILLAGER; }
+
+    /** Why a recruit cannot sign on as a settler, or null when it can. */
+    public static String signOnProblem(int signed, int cap, boolean owned, boolean isFounder, boolean alreadySigned, boolean busy) {
+        if (!owned) return "That recruit does not serve you.";
+        if (isFounder) return "That recruit is the founder.";
+        if (alreadySigned) return "That recruit is already signed on.";
+        if (busy) return "That recruit is already on a mission.";
+        if (signed >= cap) return "The charter has its " + cap + " settlers already.";
+        return null;
+    }
+
+    /** Beds a new camp needs: one for the founder and one per settler who becomes a villager. */
+    public static int bedsFor(int villagerSettlers) { return 1 + Math.max(0, villagerSettlers); }
 }

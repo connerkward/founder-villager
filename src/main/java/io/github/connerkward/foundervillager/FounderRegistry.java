@@ -22,6 +22,10 @@ public final class FounderRegistry {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> SITE = COMPONENTS.registerComponentType("site",
             b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
 
+    /** The founder and settlers signed on to this charter (UUIDs). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.nbt.CompoundTag>> CREW = COMPONENTS.registerComponentType("crew",
+            b -> b.persistent(net.minecraft.nbt.CompoundTag.CODEC).networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.COMPOUND_TAG));
+
     public static final DeferredItem<CharterItem> CHARTER = ITEMS.register("founders_charter",
             () -> new CharterItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 

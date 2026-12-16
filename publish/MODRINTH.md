@@ -12,38 +12,42 @@ Field values for the project and version forms (the upload script reads `publish
 - Icon: `publish/icon.png`
 
 ## Version form
-- Version `0.1.0`; type: beta
+- Version `0.2.0`; type: beta
 - Loader NeoForge; game version 1.21.1
-- Dependencies: Villager Recruits (required), Growing Villages (required)
+- Dependencies: Villager Recruits (required), Growing Villages 0.1.1 or newer (required)
 
 ## Description (markdown body)
 
-Send a recruit out to start a new village.
+Send a recruit out to start a new village, and take some of your people with them.
 
-**Recruits: Founder Villager** is an add-on for Villager Recruits. Hire a recruit the way you always do, then give them a **Founder's Charter** and a place to go. They walk out, set up camp, and hold it. With **Growing Villages** installed, the camp does not stay a camp.
+**Recruits: Founder Villager** is an add-on for Villager Recruits and Growing Villages. Give a recruit a **Founder's Charter** and a place to go. They walk out, set up camp and hold it. The camp is a Growing Villages town, so it keeps growing after you leave.
 
 ## How it works
 1. Craft a **Founder's Charter**: paper, a bell and any banner, shapeless.
 2. **Sneak and use it on the ground** to mark the site. The site must be dry, have room to stand, and sit at least 96 blocks from any other camp or village.
-3. **Use the charter on one of your recruits.** The charter is spent and the recruit sets out.
-4. On arrival they lay down a starter camp: campfire, bed, barrel, crafting table, bell and a lantern post. Then they hold the spot.
-5. Rename the charter in an anvil to name the camp.
+3. **Use the charter on one of your recruits.** The first one is the founder.
+4. **Use it on more recruits to sign them on as settlers**, up to 4 (`maxSettlers`). The chat line tells you what each will become.
+5. **Use the charter in the air** (or on the founder again) to send them all. The charter is spent. Rename it in an anvil to name the camp.
 
-## Growing Villages
-The new camp is founded as a Growing Villages town (required) as a growing town and gets its first construction site straight away. Trade with its villagers, connect it to other villages, and it grows through palisade, watchtower, stone wall and market, one building at a time.
+## What the settlers do
+- On arrival the founder lays down the camp: campfire, one bed for the founder and one for each settler who becomes a villager, a barrel, a composter (a villager workstation), a bell and a lantern post.
+- A settler with **nothing to fight with** becomes an ordinary villager of the new town: it keeps its name, has no job at first, and takes one from the camp's workstations like any villager.
+- A settler **carrying a weapon** stays a recruit and holds a post beside the camp. Plain Villager Recruits behaviour does the guarding.
+- The founder stays a recruit and holds the camp.
+- Growing Villages counts them: the town's beds, residents and guards show in `/growingvillages status`. Later villagers come from the beds the town builds as it grows.
+- Settlers that do not arrive within ten minutes (`timeoutSeconds`) stay where they stopped.
 
 ## Commands
-Operators: `/foundervillager send <recruit> <pos> [name]` (the charter's order without the item), `/foundervillager status`.
+Operators: `/foundervillager send <recruit> <pos> [name [settlers]]` (the charter's order without the item), `/foundervillager status`.
 
 ## Config
-`config/tradewind_founder_villager-common.toml`: `minSpacing`, `timeoutSeconds`, `ownerOnly`.
+`config/tradewind_founder_villager-common.toml`: `minSpacing`, `timeoutSeconds`, `ownerOnly`, `maxSettlers`.
 
 ## Requirements
-- Minecraft 1.21.1, NeoForge, Villager Recruits 1.15.2 or newer, Growing Villages.
+- Minecraft 1.21.1, NeoForge, Villager Recruits 1.15.2 or newer, Growing Villages 0.1.1 or newer.
 - Install on both client and server.
-- Growing Villages.
 
 ## Good to know
-- Only recruits you own take the order (turn off with `ownerOnly`).
-- A founder that cannot reach the site in ten minutes stays where it stopped.
-- Nothing of Villager Recruits is copied or shipped.
+- Only recruits you own can be signed on (turn off with `ownerOnly`).
+- A recruit that becomes a villager is replaced by the villager; its gear is not kept.
+- Hiring a founder with money is not in this version; the charter is the way.

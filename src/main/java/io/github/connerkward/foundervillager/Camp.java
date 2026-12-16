@@ -13,17 +13,19 @@ final class Camp {
     private Camp() {}
 
     /** Places the camp with its campfire at {@code pos} (the ground block's top). Only air and plants are replaced. */
-    static void place(ServerLevel level, BlockPos pos) {
+    static void place(ServerLevel level, BlockPos pos, int beds) {
         set(level, pos, Blocks.CAMPFIRE.defaultBlockState());
-        // bed: foot at +2, head at +3 east of the fire, so it sleeps along x
-        BlockPos foot = pos.east(2), head = foot.east();
-        set(level, foot, Blocks.RED_BED.defaultBlockState().setValue(BedBlock.FACING, Direction.EAST).setValue(BedBlock.PART, BedPart.FOOT));
-        set(level, head, Blocks.RED_BED.defaultBlockState().setValue(BedBlock.FACING, Direction.EAST).setValue(BedBlock.PART, BedPart.HEAD));
+        // beds side by side east of the fire, each sleeping along x: one for the founder, one per villager settler
+        for (int i = 0; i < beds; i++) {
+            BlockPos foot = pos.east(2).south(i), head = foot.east();
+            set(level, foot, Blocks.RED_BED.defaultBlockState().setValue(BedBlock.FACING, Direction.EAST).setValue(BedBlock.PART, BedPart.FOOT));
+            set(level, head, Blocks.RED_BED.defaultBlockState().setValue(BedBlock.FACING, Direction.EAST).setValue(BedBlock.PART, BedPart.HEAD));
+        }
         set(level, pos.west(2), Blocks.BARREL.defaultBlockState());
         set(level, pos.north(2), Blocks.BELL.defaultBlockState().setValue(net.minecraft.world.level.block.BellBlock.FACING, Direction.NORTH)
                 .setValue(net.minecraft.world.level.block.BellBlock.ATTACHMENT, net.minecraft.world.level.block.state.properties.BellAttachType.FLOOR));
-        set(level, pos.west(2).north(), Blocks.CRAFTING_TABLE.defaultBlockState()); // the camp's workstation
-        BlockPos post = pos.south(2);
+        set(level, pos.west(2).north(), Blocks.COMPOSTER.defaultBlockState()); // the camp's workstation: a villager job block (farmer)
+        BlockPos post = pos.west(2).south(2);
         set(level, post, Blocks.OAK_FENCE.defaultBlockState());
         set(level, post.above(), Blocks.OAK_FENCE.defaultBlockState());
         set(level, post.above(2), Blocks.LANTERN.defaultBlockState());

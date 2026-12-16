@@ -10,7 +10,7 @@ displayName="Recruits: Founder Villager"
 authors="Conner Ward"
 credits="Built against Villager Recruits by talhanation (All Rights Reserved). Nothing of it is copied or shipped."
 description='''
-Send a recruit to found a new camp. Mark a site with the Founder's Charter, use it on one of your Villager Recruits, and they walk there and set up camp: a fire, a bed, a barrel and a bell. The camp is a Growing Villages town and grows into a village. Needs Villager Recruits and Growing Villages.
+Send a recruit to found a new camp. Mark a site with the Founder's Charter, use it on one of your Villager Recruits, and they walk there and set up camp: a fire, a bed per settler, a barrel, a composter and a bell. Recruits you sign on as settlers come along: unarmed ones become villagers of the new town, armed ones stay to guard it. The camp is a Growing Villages town and grows into a village. Needs Villager Recruits and Growing Villages.
 '''
 
 [[dependencies.tradewind_founder_villager]]
@@ -37,6 +37,6 @@ side="BOTH"
 [[dependencies.tradewind_founder_villager]]
 modId="tradewind_growing_villages"
 type="required"
-versionRange="[0.1.0,)"
+versionRange="[0.1.1,)"
 ordering="AFTER"
 side="BOTH"
