@@ -2,7 +2,8 @@
   "mod_id": "tradewind_founder_villager",
   "display_name": "Recruits: Founder Villager",
   "slug": "founder-villager",
-  "summary": "Send one of your Villager Recruits to found a new camp. Mark a site with the Founder's Charter; they walk there and set up fire, bed and bell. With Growing Villages the camp grows into a village.",
+  "summary": "Send one of your Villager Recruits to found a new camp. Mark a site with a Founder's Charter; they walk there and set up fire, bed and bell. With Growing Villages the camp grows into a village.",
+  "tagline": "Hire a founder, pick a spot, watch a camp become a town",
   "license_id": "MIT",
   "version_from": "gradle.properties",
   "jar": "build/libs/foundervillager-1.21.1-neoforge-{version}.jar",
@@ -40,7 +41,23 @@
     "icon": "publish/icon.png",
     "banner": "publish/banner.png"
   },
-  "gallery": [],
+  "gallery": [
+    {
+      "file": "founder-villager-01-founder-camp-on-the-hill.png",
+      "title": "A founder camp",
+      "description": "A recruit lit a campfire, set up a bell and held the spot on a snowy hillside."
+    },
+    {
+      "file": "founder-villager-02-camp-bell-campfire-and-settlers.png",
+      "title": "Bell, campfire and settlers",
+      "description": "Settlers who carried no weapon became villagers of the new town."
+    },
+    {
+      "file": "founder-villager-03-camp-and-recruits-from-above.png",
+      "title": "Guards at the post",
+      "description": "Armed recruits hold a post by the camp while it grows."
+    }
+  ],
   "export": {
     "exclude": [
       "build/**",
@@ -49,5 +66,9 @@
       "libs/**"
     ],
     "jar_exclude": []
+  },
+  "curseforge": {
+    "project_id": 1878911,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/recruits-founder-villager"
   }
 }

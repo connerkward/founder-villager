@@ -20,34 +20,23 @@ Field values for the project and version forms (the upload script reads `publish
 
 Send a recruit out to start a new village, and take some of your people with them.
 
-**Recruits: Founder Villager** is an add-on for Villager Recruits and Growing Villages. Give a recruit a **Founder's Charter** and a place to go. They walk out, set up camp and hold it. The camp is a Growing Villages town, so it keeps growing after you leave.
+**Recruits: Founder Villager** is an add-on for Villager Recruits. Give a recruit a **Founder's Charter** and a place to go. They walk out, light a campfire, set up beds and a bell, and hold the spot. Because the camp is a Growing Villages town, it keeps growing after you leave.
 
-## How it works
-1. Craft a **Founder's Charter**: paper, a bell and any banner, shapeless.
-2. **Sneak and use it on the ground** to mark the site. The site must be dry, have room to stand, and sit at least 96 blocks from any other camp or village.
-3. **Use the charter on one of your recruits.** The first one is the founder.
-4. **Use it on more recruits to sign them on as settlers**, up to 4 (`maxSettlers`). The chat line tells you what each will become.
-5. **Use the charter in the air** (or on the founder again) to send them all. The charter is spent. Rename it in an anvil to name the camp.
+<!-- gallery -->
 
-## What the settlers do
-- On arrival the founder lays down the camp: campfire, one bed for the founder and one for each settler who becomes a villager, a barrel, a composter (a villager workstation), a bell and a lantern post.
-- A settler with **nothing to fight with** becomes an ordinary villager of the new town: it keeps its name, has no job at first, and takes one from the camp's workstations like any villager.
-- A settler **carrying a weapon** stays a recruit and holds a post beside the camp. Plain Villager Recruits behaviour does the guarding.
-- The founder stays a recruit and holds the camp.
-- Growing Villages counts them: the town's beds, residents and guards show in `/growingvillages status`. Later villagers come from the beds the town builds as it grows.
-- Settlers that do not arrive within ten minutes (`timeoutSeconds`) stay where they stopped.
+## How it plays
+- **Mark the site.** Sneak and use the charter on the ground. It must be dry, with room to stand, and at least 96 blocks from any other camp or village.
+- **Choose your founder.** Use the charter on one of your recruits, then on up to 4 more to sign them on as settlers.
+- **Send them off.** Use the charter in the air. Rename it in an anvil first to name the camp.
+- **Fighters stay, others settle.** A settler carrying no weapon becomes a villager of the new town and picks up a job. One with a weapon holds a post by the camp. The founder stays to guard it.
+- **A camp that grows.** Beds and residents show up in `/growingvillages status`.
 
-## Commands
-Operators: `/foundervillager send <recruit> <pos> [name [settlers]]` (the charter's order without the item), `/foundervillager status`.
+## Getting started
+Craft a Founder's Charter from paper, a bell and any banner. Then use it as above. Spacing, settler count and how long they have to arrive are adjustable in the config.
 
-## Config
-`config/tradewind_founder_villager-common.toml`: `minSpacing`, `timeoutSeconds`, `ownerOnly`, `maxSettlers`.
+## Works with
+- **Villager Recruits:** required; recruits are your founders and settlers.
+- **Growing Villages:** required; the camp grows into a village.
 
 ## Requirements
-- Minecraft 1.21.1, NeoForge, Villager Recruits 1.15.2 or newer, Growing Villages 0.1.1 or newer.
-- Install on both client and server.
-
-## Good to know
-- Only recruits you own can be signed on (turn off with `ownerOnly`).
-- A recruit that becomes a villager is replaced by the villager; its gear is not kept.
-- Hiring a founder with money is not in this version; the charter is the way.
+Minecraft 1.21.1 and NeoForge, plus [Villager Recruits](https://modrinth.com/mod/villager-recruits) and [Growing Villages](https://modrinth.com/mod/growing-villages). Install on both the client and the server.
